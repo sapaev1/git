@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git - Version Control Tizimi</title>
+    <title>Git Murakkab Emas!</title>
     <style>
         * {
             margin: 0;
@@ -12,242 +12,413 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
-            overflow-x: hidden;
+            font-family: 'Arial', sans-serif;
+            background: #f0f4f8;
+            color: #2d3748;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
         }
 
-        header {
-            padding: 30px 0;
-            text-align: center;
-        }
-
-        .logo {
-            font-size: 48px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .hero {
-            text-align: center;
-            padding: 60px 20px;
-            animation: fadeIn 1s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1 {
-            font-size: 56px;
-            margin-bottom: 20px;
-            animation: slideDown 1s ease-out;
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .subtitle {
-            font-size: 24px;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 18px 45px;
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
             background: #fff;
-            color: #667eea;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo {
+            font-size: 32px;
             font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            color: #f05032;
         }
 
-        .cta-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        .nav-links {
+            display: flex;
             gap: 30px;
-            margin-top: 80px;
-            padding: 20px;
         }
 
-        .feature-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f05032;
+        }
+
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 80px 40px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            color: #1a202c;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content .highlight {
+            color: #f05032;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #718096;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #f05032;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #d63e1e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(240, 80, 50, 0.3);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #f05032;
+            border: 2px solid #f05032;
+        }
+
+        .btn-secondary:hover {
+            background: #f05032;
+            color: #fff;
+        }
+
+        .hero-visual {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 20px;
             padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .terminal {
+            background: #1a202c;
+            border-radius: 10px;
+            padding: 20px;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-line {
+            margin: 10px 0;
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+
+        .terminal-line:nth-child(2) { animation-delay: 0.1s; }
+        .terminal-line:nth-child(3) { animation-delay: 0.2s; }
+        .terminal-line:nth-child(4) { animation-delay: 0.3s; }
+        .terminal-line:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .prompt { color: #48bb78; }
+        .command { color: #63b3ed; }
+        .output { color: #9ae6b4; }
+
+        .workflow {
+            background: #fff;
+            padding: 80px 40px;
+        }
+
+        .workflow h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            color: #1a202c;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background: #f7fafc;
             transition: all 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
         }
 
-        .feature-card:hover {
+        .step:hover {
             transform: translateY(-10px);
-            background: rgba(255,255,255,0.15);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            background: #fff;
         }
 
-        .feature-icon {
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .step p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .benefits {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .benefit-icon {
             font-size: 48px;
             margin-bottom: 20px;
         }
 
-        .feature-card h3 {
+        .benefit-card h3 {
             font-size: 24px;
             margin-bottom: 15px;
         }
 
-        .feature-card p {
-            line-height: 1.6;
-            opacity: 0.9;
-        }
-
-        .commands {
-            margin-top: 80px;
-            background: rgba(0,0,0,0.3);
-            border-radius: 20px;
-            padding: 50px;
-            backdrop-filter: blur(10px);
-        }
-
-        .commands h2 {
+        .cta-section {
             text-align: center;
-            font-size: 36px;
+            padding: 100px 40px;
+            background: #fff;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #1a202c;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            color: #718096;
             margin-bottom: 40px;
         }
 
-        .command-list {
-            display: grid;
-            gap: 20px;
-        }
-
-        .command-item {
-            background: rgba(255,255,255,0.1);
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #fff;
-        }
-
-        .command-item code {
-            color: #ffd700;
-            font-size: 18px;
-            font-family: 'Courier New', monospace;
-        }
-
-        .command-item p {
-            margin-top: 10px;
-            opacity: 0.9;
-        }
-
         footer {
+            background: #1a202c;
+            color: #fff;
             text-align: center;
-            padding: 40px 20px;
-            margin-top: 80px;
-            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 42px;
+            }
         }
     </style>
 </head>
 <body>
+    <nav>
+        <div class="nav-logo">🚀 Git</div>
+        <div class="nav-links">
+            <a href="#home">Bosh sahifa</a>
+            <a href="#workflow">Qanday ishlaydi</a>
+            <a href="#benefits">Afzalliklar</a>
+            <a href="#start">Boshlash</a>
+        </div>
+    </nav>
+
     <div class="container">
-        <header>
-            <div class="logo">🌿 GIT</div>
-        </header>
-
-        <section class="hero">
-            <h1>Version Control Sistemasi</h1>
-            <p class="subtitle">Kodingizni boshqaring, jamoada ishlang, o'zgarishlarni kuzating</p>
-            <a href="#" class="cta-button">Boshlash</a>
-        </section>
-
-        <section class="features">
-            <div class="feature-card">
-                <div class="feature-icon">📂</div>
-                <h3>Versiyalarni Saqlash</h3>
-                <p>Har bir o'zgarishni kuzatib boring va kerak bo'lganda oldingi versiyaga qayting</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">👥</div>
-                <h3>Jamoada Ishlash</h3>
-                <p>Bir loyihada bir vaqtda bir nechta dasturchi ishlashi mumkin</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🌲</div>
-                <h3>Branching</h3>
-                <p>Yangi funksiyalarni alohida branch'larda ishlab chiqing</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🔄</div>
-                <h3>Merge & Rebase</h3>
-                <p>O'zgarishlarni oson birlashtiring va konfliktlarni hal qiling</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">☁️</div>
-                <h3>Remote Repository</h3>
-                <p>GitHub, GitLab yoki Bitbucket bilan ishlang</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>Tez va Samarali</h3>
-                <p>Git juda tez ishlaydi va barcha operatsiyalar lokal</p>
-            </div>
-        </section>
-
-        <section class="commands">
-            <h2>Asosiy Git Buyruqlari</h2>
-            <div class="command-list">
-                <div class="command-item">
-                    <code>git init</code>
-                    <p>Yangi Git repository yaratish</p>
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <h1>Git bilan <span class="highlight">Kod Yozish</span> Osonroq!</h1>
+                <p>Kodni boshqaring, jamoa bilan samarali ishlang va hech qanday o'zgarishni yo'qotmang. Git - bu zamonaviy dasturlashning asosi.</p>
+                <div class="button-group">
+                    <a href="#" class="btn btn-primary">Bepul Boshlash</a>
+                    <a href="#" class="btn btn-secondary">Video Darsliklar</a>
                 </div>
-                <div class="command-item">
-                    <code>git clone [url]</code>
-                    <p>Mavjud repository'ni nusxalash</p>
-                </div>
-                <div class="command-item">
-                    <code>git add .</code>
-                    <p>O'zgarishlarni staging area'ga qo'shish</p>
-                </div>
-                <div class="command-item">
-                    <code>git commit -m "xabar"</code>
-                    <p>O'zgarishlarni saqlash</p>
-                </div>
-                <div class="command-item">
-                    <code>git push origin main</code>
-                    <p>O'zgarishlarni remote repository'ga yuborish</p>
-                </div>
-                <div class="command-item">
-                    <code>git pull</code>
-                    <p>Remote'dan o'zgarishlarni olish</p>
+            </div>
+            <div class="hero-visual">
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dot dot-red"></div>
+                        <div class="terminal-dot dot-yellow"></div>
+                        <div class="terminal-dot dot-green"></div>
+                    </div>
+                    <div class="terminal-line"><span class="prompt">$</span> <span class="command">git init</span></div>
+                    <div class="terminal-line"><span class="output">Initialized empty Git repository</span></div>
+                    <div class="terminal-line"><span class="prompt">$</span> <span class="command">git add .</span></div>
+                    <div class="terminal-line"><span class="prompt">$</span> <span class="command">git commit -m "Birinchi commit"</span></div>
+                    <div class="terminal-line"><span class="output">[main] Birinchi commit yaratildi ✓</span></div>
                 </div>
             </div>
         </section>
-
-        <footer>
-            <p>© 2025 Git O'rganish Platformasi</p>
-        </footer>
     </div>
+
+    <section class="workflow" id="workflow">
+        <h2>Git Qanday Ishlaydi?</h2>
+        <div class="workflow-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Init</h3>
+                <p>Loyihangizni Git bilan boshlash uchun git init buyrug'ini bajaring</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add</h3>
+                <p>O'zgarishlarni staging area'ga qo'shing va keyingi commit uchun tayyorlang</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Commit</h3>
+                <p>O'zgarishlarni xabar bilan birga saqlang va versiya yarating</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Push</h3>
+                <p>Local o'zgarishlarni remote repository'ga yuklang</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+        <h2>Nima Uchun Git?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🔒</div>
+                <h3>Xavfsizlik</h3>
+                <p>Har bir o'zgarish saqlanadi. Xatolikka yo'l qo'ysangiz, bir soniya ichida qaytarasiz</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>Tezlik</h3>
+                <p>Barcha operatsiyalar lokal. Internet kerak emas, juda tez ishlaydi</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌐</div>
+                <h3>Hamkorlik</h3>
+                <p>Dunyo bo'ylab jamoa a'zolari bilan bir vaqtda ishlash mumkin</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📊</div>
+                <h3>Tarix</h3>
+                <p>Loyihaning butun tarixini ko'ring, kim nima qilganini bilib oling</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌿</div>
+                <h3>Branching</h3>
+                <p>Yangi funksiyalarni alohida rivojlantiring, asosiy kodga zarar yetkazmang</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💼</div>
+                <h3>Professional</h3>
+                <p>Barcha IT kompaniyalar Git ishlatadi. Bu siz uchun zarur ko'nikma</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="start">
+        <h2>Bugun Boshlashga Tayyor misiz?</h2>
+        <p>Minglab dasturchilar Git bilan ishlashni boshladi. Siz ham qo'shiling!</p>
+        <a href="#" class="btn btn-primary">Bepul Kurni Boshlash</a>
+    </section>
+
+    <footer>
+        <p>© 2025 Git O'rganish Markazi | Barcha huquqlar himoyalangan</p>
+    </footer>
+</body>
+</html>
 </body>
 </html>
