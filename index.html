@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git - Version Control Tizimi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: #fff;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+            padding: 20px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .commands {
+            margin-top: 80px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .commands h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .command-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .command-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #fff;
+        }
+
+        .command-item code {
+            color: #ffd700;
+            font-size: 18px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .command-item p {
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🌿 GIT</div>
+        </header>
+
+        <section class="hero">
+            <h1>Version Control Sistemasi</h1>
+            <p class="subtitle">Kodingizni boshqaring, jamoada ishlang, o'zgarishlarni kuzating</p>
+            <a href="#" class="cta-button">Boshlash</a>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📂</div>
+                <h3>Versiyalarni Saqlash</h3>
+                <p>Har bir o'zgarishni kuzatib boring va kerak bo'lganda oldingi versiyaga qayting</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Jamoada Ishlash</h3>
+                <p>Bir loyihada bir vaqtda bir nechta dasturchi ishlashi mumkin</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌲</div>
+                <h3>Branching</h3>
+                <p>Yangi funksiyalarni alohida branch'larda ishlab chiqing</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Merge & Rebase</h3>
+                <p>O'zgarishlarni oson birlashtiring va konfliktlarni hal qiling</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">☁️</div>
+                <h3>Remote Repository</h3>
+                <p>GitHub, GitLab yoki Bitbucket bilan ishlang</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Tez va Samarali</h3>
+                <p>Git juda tez ishlaydi va barcha operatsiyalar lokal</p>
+            </div>
+        </section>
+
+        <section class="commands">
+            <h2>Asosiy Git Buyruqlari</h2>
+            <div class="command-list">
+                <div class="command-item">
+                    <code>git init</code>
+                    <p>Yangi Git repository yaratish</p>
+                </div>
+                <div class="command-item">
+                    <code>git clone [url]</code>
+                    <p>Mavjud repository'ni nusxalash</p>
+                </div>
+                <div class="command-item">
+                    <code>git add .</code>
+                    <p>O'zgarishlarni staging area'ga qo'shish</p>
+                </div>
+                <div class="command-item">
+                    <code>git commit -m "xabar"</code>
+                    <p>O'zgarishlarni saqlash</p>
+                </div>
+                <div class="command-item">
+                    <code>git push origin main</code>
+                    <p>O'zgarishlarni remote repository'ga yuborish</p>
+                </div>
+                <div class="command-item">
+                    <code>git pull</code>
+                    <p>Remote'dan o'zgarishlarni olish</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Git O'rganish Platformasi</p>
+        </footer>
+    </div>
+</body>
+</html>
